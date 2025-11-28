@@ -1,0 +1,86 @@
+:root {
+  /* Palette */
+  --bg-core: #050505;
+  --bg-surface: #111111;
+  --bg-surface-hover: #1a1a1a;
+  
+  --border-light: #333333;
+  --border-accent: #ccff00;
+  
+  --text-main: #f0f0f0;
+  --text-muted: #666666;
+  --text-accent: #ccff00;
+  --text-danger: #ff3366;
+
+  /* Typography */
+  --font-display: 'Syncopate', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Spacing */
+  --space-unit: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-core);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-core); 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555; 
+}
+
+/* Ant Design Overrides Global */
+.ant-typography, .ant-btn, .ant-input, .ant-menu {
+  font-family: var(--font-mono) !important;
+}
+
+/* Global Animation Classes */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3) 51%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.15;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display) !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+::selection {
+  background: var(--text-accent);
+  color: var(--bg-core);
+}

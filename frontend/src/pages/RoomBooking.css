@@ -1,0 +1,284 @@
+/* RoomBooking.css */
+:root {
+    --primary-color: #6C2888;
+    --bg-gradient-start: #ffffff;
+    --bg-gradient-end: #fce4ec;
+    --text-color: #333;
+    --border-color: #e0e0e0;
+    --white: #ffffff;
+}
+
+.room-booking-container {
+    height: 100%;
+    overflow-y: auto;
+    background: transparent; 
+    padding-bottom: 40px;
+}
+
+/* Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.page-title {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Calendar Wrapper with Animated Gradient Border */
+.calendar-wrapper {
+    position: relative;
+    background: var(--white);
+    border-radius: 16px;
+    /* No standard border, used pseudo-element */
+    z-index: 1;
+}
+
+.calendar-gradient-border {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #6C2888, #ff00cc, #333399, #6C2888);
+    background-size: 400% 400%;
+    z-index: -1;
+    border-radius: 18px; /* Slightly larger than inner content */
+    animation: borderAnimation 3s ease infinite;
+}
+
+@keyframes borderAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.calendar-content {
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.section-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 24px;
+    background: var(--primary-color);
+    margin-right: 12px;
+    border-radius: 2px;
+}
+
+/* Calendar Customization */
+.ant-picker-calendar {
+    background: white !important;
+}
+
+.ant-picker-cell {
+    border: 1px solid #f5f5f5;
+    vertical-align: top;
+}
+
+.ant-picker-cell:hover {
+    background: #fafafa !important;
+}
+
+/* FIX: Hide events on days that are NOT in the current view (previous/next month) */
+.ant-picker-cell:not(.ant-picker-cell-in-view) {
+   visibility: hidden;
+   pointer-events: none;
+}
+
+/* Weekday Headers Styling */
+.ant-picker-content th {
+    color: var(--primary-color) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    padding: 12px 0;
+    background: transparent; 
+}
+
+/* FIX: Make cells much larger to fit content */
+.ant-picker-calendar-date-content {
+    height: 120px !important; 
+    overflow-y: auto; 
+    padding-top: 4px;
+}
+
+/* Style the scrollbar inside cells */
+.ant-picker-calendar-date-content::-webkit-scrollbar {
+    width: 3px; 
+}
+.ant-picker-calendar-date-content::-webkit-scrollbar-thumb {
+    background: #eee;
+    border-radius: 2px;
+}
+
+.ant-picker-calendar-date-value {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: inherit; 
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* Events (The Booking Items) */
+.events-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.booking-item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-left: 3px solid var(--primary-color);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 0.7rem; 
+    color: #555;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    margin-bottom: 1px;
+}
+
+.booking-item:hover {
+    background: linear-gradient(to right, #fff 0%, #f3e5f5 50%, #fff 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    transform: translateY(-1px);
+    border-color: var(--primary-color);
+}
+
+.booking-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+.booking-room {
+    color: var(--primary-color);
+}
+
+.booking-time {
+    font-size: 0.7rem;
+    color: #888;
+    background: #f5f5f5;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.booking-user {
+    display: flex;
+    align-items: center;
+    font-size: 0.7rem;
+    color: #444;
+    font-weight: 500;
+}
+
+.booking-desc {
+    font-size: 0.65rem;
+    color: #666;
+    font-style: italic;
+    background: rgba(0,0,0,0.02);
+    padding: 1px 3px;
+    border-radius: 2px;
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* My Bookings Table Wrapper */
+.bookings-wrapper {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 20px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    background: #fafafa;
+}
+
+.custom-table .ant-table {
+    background: transparent;
+}
+
+.custom-table .ant-table-thead > tr > th {
+    background: #fff;
+    color: #888;
+    font-weight: 600;
+}
+
+/* Modal Styling */
+.booking-modal .ant-modal-content {
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.booking-modal .ant-modal-header {
+    border-bottom: none;
+    margin-bottom: 10px;
+}
+
+.booking-modal .ant-modal-title {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.custom-input, .custom-range-picker, .custom-textarea {
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    padding: 8px 12px;
+    transition: all 0.3s;
+}
+
+.custom-input:hover, .custom-input:focus, 
+.custom-textarea:hover, .custom-textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(108, 40, 136, 0.1);
+}
+
+.submit-button {
+    background: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: white !important;
+    height: 45px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 16px;
+    box-shadow: 0 4px 10px rgba(108, 40, 136, 0.2);
+}
+
+.submit-button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
